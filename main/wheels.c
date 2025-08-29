@@ -18,9 +18,9 @@ static const char *TAG = "car";
 #define AP_PASS     "12345678"
 #define AP_CHANNEL  1
 #define AP_MAX_CONN 2
-#define AP_IP1 192
-#define AP_IP2 168
-#define AP_IP3 4
+#define AP_IP1 1
+#define AP_IP2 1
+#define AP_IP3 1
 #define AP_IP4 1
 
 // ====== 继电器引脚（左=23，右=22）======
@@ -114,7 +114,7 @@ static void init_wifi_softap(void)
     ESP_ERROR_CHECK(esp_event_loop_create_default());
     esp_netif_t *ap_netif = esp_netif_create_default_wifi_ap();
 
-    // 固定 IP 192.168.4.1
+    // 固定 IP 1.1.1.1
     esp_netif_ip_info_t ip_info;
     IP4_ADDR(&ip_info.ip,      AP_IP1, AP_IP2, AP_IP3, AP_IP4);
     IP4_ADDR(&ip_info.gw,      AP_IP1, AP_IP2, AP_IP3, AP_IP4);
