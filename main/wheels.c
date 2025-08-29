@@ -38,13 +38,13 @@ static const char index_html[] =
 "<style>body{font-family:sans-serif;margin:16px}.btn{padding:10px 14px;margin:6px;border:0;border-radius:8px;background:#1976d2;color:#fff}"
 ".stop{background:#d32f2f}.card{border:1px solid #ddd;padding:12px;border-radius:10px;margin-bottom:12px}</style></head><body>"
 "<h2>ESP32 小车控制（继电器开/关）</h2>"
-"<div class='card'><h3>左电机</h3>"
-"<button class='btn' onclick=\"fetch('/motor?side=L&on=1')\">打开</button>"
-"<button class='btn stop' onclick=\"fetch('/motor?side=L&on=0')\">关闭</button></div>"
-"<div class='card'><h3>右电机</h3>"
-"<button class='btn' onclick=\"fetch('/motor?side=R&on=1')\">打开</button>"
-"<button class='btn stop' onclick=\"fetch('/motor?side=R&on=0')\">关闭</button></div>"
-"<div class='card'><button class='btn stop' onclick=\"fetch('/motor?side=ALL&on=0')\">全部关闭</button></div>"
+"<button class='direction card card-left' ontouchstart=\"fetch('/motor?side=L&on=1');L.classList.add('active')\" ontouchend=\"fetch('/motor?side=L&on=0');L.classList.remove('active')\"><h3>左电机</h3>"
+"</button>"
+"<button class='direction card card-right' ontouchstart=\"fetch('/motor?side=R&on=1');R.classList.add('active')\" ontouchend=\"fetch('/motor?side=R&on=0');R.classList.remove('active')\"><h3>右电机</h3>"
+"</button>"
+"<script>L=document.querySelector('.card-left');R=document.querySelector('.card-right');</script>"
+"<button class='card btn stop' onclick=\"fetch('/motor?side=ALL&on=0')\">全部关闭</button>"
+"<style>.card.active{background:pink}.direction{width:48%;background:white}</style>"
 "</body></html>";
 
 static inline void relay_write(gpio_num_t pin, bool on)
