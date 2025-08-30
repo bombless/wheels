@@ -73,6 +73,7 @@ static esp_err_t motor_handler(httpd_req_t *req)
         relay_write(L_RELAY, on);
         ESP_LOGI(TAG, "L %s", on ? "ON" : "OFF");
     } else if (strcmp(side, "R") == 0) {
+        relay_write(R_RELAY, on);
         ESP_LOGI(TAG, "R %s", on ? "ON" : "OFF");
     } else if (strcmp(side, "ALL") == 0) {
         relay_write(L_RELAY, false);
